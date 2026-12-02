@@ -126,7 +126,7 @@ function external(title,url,css='text-link') {
 }
 
 function renderGuideBlock(block) {
-  return `<h4>${block.title}</h4><ul>${block.items.map(text=>`<li>${text}</li>`).join('')}</ul>${block.rows?`<div class="guide-table-scroll" role="region" aria-label="Подразделения и кабинеты" tabindex="0"><table class="guide-table"><caption>Действия при оформлении</caption><thead><tr><th scope="col">Действие</th><th scope="col">Подразделение</th><th scope="col">Кабинет</th></tr></thead><tbody>${block.rows.map(row=>`<tr><th scope="row">${row[0]}</th><td>${row[1]}</td><td>${row[2]}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+  return `<h4>${block.title}</h4><ul>${block.items.map(text=>`<li>${text}</li>`).join('')}</ul>${block.rows?`<div class="guide-table-scroll" role="region" aria-label="Подразделения и кабинеты" tabindex="0"><table class="guide-table" role="table"><caption>Действия при оформлении</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Действие</th><th scope="col" role="columnheader">Подразделение</th><th scope="col" role="columnheader">Кабинет</th></tr></thead><tbody role="rowgroup">${block.rows.map(row=>`<tr role="row"><th scope="row" role="rowheader">${row[0]}</th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Подразделение</span>${row[1]}</td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Кабинет</span>${row[2]}</td></tr>`).join('')}</tbody></table></div>`:''}`;
 }
 
 function resetReloadNavigation() {
